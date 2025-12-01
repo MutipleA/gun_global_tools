@@ -1,0 +1,17 @@
+# Node / VS Code extension
+node_modules
+dist
+*.vsix
+*.log
+*.tgz
+.vscode-test/
+
+# VS Code workspace
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# OS junk
+.DS_Store
+Thumbs.db

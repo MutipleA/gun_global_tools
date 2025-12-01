@@ -1,0 +1,86 @@
+{
+  "name": "gun-global-tools",
+  "displayName": "Gun Global Tools",
+  "description": "Symbol navigation powered by GNU Global (gtags): exact/fuzzy definitions and references.",
+  "version": "0.0.1",
+  "publisher": "codex",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:gunGlobalTools.findDefinition",
+    "onCommand:gunGlobalTools.findReferences"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gunGlobalTools.findDefinition",
+        "title": "Gun Global: Find Definition"
+      },
+      {
+        "command": "gunGlobalTools.findReferences",
+        "title": "Gun Global: Find References"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "gunGlobalTools.findDefinition",
+        "key": "f10",
+        "when": "editorTextFocus && !inDebugMode"
+      },
+      {
+        "command": "gunGlobalTools.findReferences",
+        "key": "ctrl+f10",
+        "when": "editorTextFocus && !inDebugMode"
+      }
+    ],
+    "configuration": {
+      "title": "Gun Global",
+      "properties": {
+        "gunGlobal.executablePath": {
+          "type": "string",
+          "default": "global",
+          "description": "Path to the GNU Global executable (global)."
+        },
+        "gunGlobal.rootDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Project root where GNU Global should run. Defaults to the workspace folder that contains the current file."
+        },
+        "gunGlobal.useGitRoot": {
+          "type": "boolean",
+          "default": true,
+          "description": "If enabled, try to use `git rev-parse --show-toplevel` as the project root before falling back to the workspace folder."
+        },
+        "gunGlobal.additionalDefinitionArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra arguments appended to GNU Global when running definition lookups."
+        },
+        "gunGlobal.additionalReferenceArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra arguments appended to GNU Global when running reference lookups."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.3.3"
+  }
+}
